@@ -141,7 +141,10 @@ function loadState() {
     if (fs.existsSync(DB_FILE)) {
       const raw = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
       const base = defaultState();
-      return { ...base, ...raw, config: { ...base.config, ...raw.config } };
+      // Valor vazio no arquivo (null, '' ou lista vazia) não apaga o que veio das variáveis de ambiente.
+      const saved = Object.fromEntries(Object.entries(raw.config ?? {})
+        .filter(([, v]) => v !== null && v !== '' && !(Array.isArray(v) && v.length === 0)));
+      return { ...base, ...raw, config: { ...base.config, ...saved } };
     }
   } catch (err) {
     console.error('[Tickets] Erro ao ler db/tickets.json, começando do zero:', err.message);
