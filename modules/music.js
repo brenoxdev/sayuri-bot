@@ -233,9 +233,8 @@ export function setupMusic(client) {
   client.on('interactionCreate', async (interaction) => {
     if (!interaction.isButton() && !interaction.isStringSelectMenu()) return;
 
-    // Ignora interações de jogos gratuitos
-    if (interaction.customId === 'free_game_select') return;
-    if (interaction.customId === 'free_games_refresh') return;
+    // Só cuida dos botões da música (tickets, jogos grátis e outros têm handler próprio)
+    if (!/^(music_|queue_)/.test(interaction.customId)) return;
 
     const queue = distube.getQueue(interaction.guild.id);
     if (!queue && !['music_stop', 'queue_close'].includes(interaction.customId)) {
