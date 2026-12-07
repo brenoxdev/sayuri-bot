@@ -1,6 +1,9 @@
-import Database from 'better-sqlite3';
+// SQLite embutido no Node (22.5+): não precisa compilar nada na hospedagem.
+import fs from 'fs';
+import { DatabaseSync } from 'node:sqlite';
 
-const db = new Database('./db/levels.db');
+fs.mkdirSync('./db', { recursive: true });
+const db = new DatabaseSync('./db/levels.db');
 
 db.exec(`CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY,
