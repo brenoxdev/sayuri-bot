@@ -214,7 +214,7 @@ const normalize = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 // ─────────────────────────────── Componentes ───────────────────────────────
 
-function panelPayload(guild) {
+export function panelPayload(guild) {
   const embed = new EmbedBuilder()
     .setColor(COLOR.red)
     .setTitle('🏰 Central de Suporte SDY')
